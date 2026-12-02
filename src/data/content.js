@@ -208,7 +208,7 @@ export const content = {
             company: 'Company',
             privacy: 'Privacy policy',
             contact: 'Contact',
-            rights: '© 2026 AlgoraX. All rights reserved.',
+            rights: '© 2026 AlgoraX by Moamen Yassen. All rights reserved.',
         },
     },
 
@@ -420,7 +420,7 @@ export const content = {
             company: 'الشركة',
             privacy: 'سياسة الخصوصية',
             contact: 'تواصل',
-            rights: '© 2026 ألغورا إكس. جميع الحقوق محفوظة.',
+            rights: '© 2026 ألغورا إكس من مؤمن ياسين. جميع الحقوق محفوظة.',
         },
     },
 };
