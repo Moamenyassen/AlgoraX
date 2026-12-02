@@ -1,11 +1,10 @@
 import Brand from './Brand';
 import { useLanguage } from '../hooks/useLanguage';
-import { contact, emailLink, phoneLink, whatsappLink } from '../data/contact';
+import { contact, whatsappLink } from '../data/contact';
 
 const Footer = () => {
     const { t, href } = useLanguage();
     const wa = whatsappLink(t.contactChannels.prefill.general);
-    const tel = phoneLink();
     const linkClass = 'text-dim hover:text-white transition-colors';
     return (
         <footer className="relative border-t border-white/10 bg-night">
@@ -28,10 +27,9 @@ const Footer = () => {
                     <a className={linkClass} href={href('privacy')}>{t.footer.privacy}</a>
                 </div>
                 <div className="grid content-start gap-2.5">
-                    <span className="eyebrow text-violet-soft">{t.contactChannels.title}</span>
-                    {wa && <a className={linkClass} href={wa} target="_blank" rel="noopener">{t.contactChannels.whatsapp}</a>}
-                    {tel && <a className={linkClass} href={tel} dir="ltr">{contact.phone}</a>}
-                    <a className={linkClass} href={emailLink()} dir="ltr">{contact.email}</a>
+                    <span className="eyebrow text-violet-soft">{t.footer.contact}</span>
+                    <a className={linkClass} href={wa} target="_blank" rel="noopener">{t.contactChannels.whatsapp}</a>
+                    <a className={linkClass} href={wa} target="_blank" rel="noopener" dir="ltr">{contact.display}</a>
                 </div>
             </div>
             <div className="border-t border-white/5">

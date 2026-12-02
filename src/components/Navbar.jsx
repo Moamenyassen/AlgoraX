@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Brand from './Brand';
 import { useLanguage } from '../hooks/useLanguage';
+import { whatsappLink } from '../data/contact';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const Navbar = () => {
     const { t, href, page, language } = useLanguage();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const other = language === 'en' ? 'ar' : 'en';
+    const wa = whatsappLink(t.contactChannels.prefill[page] ?? t.contactChannels.prefill.general);
     const links = [
         { page: 'reach', label: 'Reach' },
         { page: 'mindo', label: 'Mindo' },
@@ -37,7 +40,7 @@ const Navbar = () => {
                     ))}
                     <li><a href={href(page === 'notFound' ? 'home' : page, other)} hrefLang={other} lang={other} aria-label={t.nav.languageLabel} className={linkClass('')}>{t.nav.language}</a></li>
                 </ul>
-                <a href={href('contact')} className="btn-primary hidden !py-2.5 md:inline-flex">{t.nav.talk}</a>
+                <a href={wa} target="_blank" rel="noopener" className="btn-primary hidden !py-2.5 md:inline-flex"><WhatsAppIcon size={18} />{t.nav.talk}</a>
                 <button
                     type="button"
                     className="rounded-md p-2 text-white md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
@@ -55,7 +58,7 @@ const Navbar = () => {
                         <li key={l.page}><a href={href(l.page)} className="block rounded-xl px-3 py-2.5 text-fog hover:bg-white/5 hover:text-white" aria-current={page === l.page ? 'page' : undefined}>{l.label}</a></li>
                     ))}
                     <li><a href={href(page === 'notFound' ? 'home' : page, other)} hrefLang={other} lang={other} className="block rounded-xl px-3 py-2.5 text-fog hover:bg-white/5">{t.nav.language}</a></li>
-                    <li className="pt-2"><a href={href('contact')} className="btn-primary w-full">{t.nav.talk}</a></li>
+                    <li className="pt-2"><a href={wa} target="_blank" rel="noopener" className="btn-primary w-full"><WhatsAppIcon size={18} />{t.nav.talk}</a></li>
                 </ul>
             </div>
         </header>

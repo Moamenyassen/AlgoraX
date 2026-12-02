@@ -1,4 +1,4 @@
-import ContactChannels from './ContactChannels';
+import WhatsAppPanel from './WhatsAppPanel';
 import Reveal from './Reveal';
 import { useLanguage } from '../hooks/useLanguage';
 
@@ -15,7 +15,7 @@ const CtaBand = ({ title, desc, topic = 'general' }) => {
                     <h2 id="cta-title" className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.05] tracking-tight text-white">{title ?? t.cta.title}</h2>
                     <p className="max-w-xl text-lg text-fog">{desc ?? t.cta.desc}</p>
                 </Reveal>
-                <ContactChannels topic={topic} />
+                <WhatsAppPanel topic={topic} />
             </div>
         </section>
     );
