@@ -102,7 +102,7 @@ const Mindo = () => {
                         <p className="text-lg leading-relaxed text-fog">{m.clientDesc}</p>
                     </Reveal>
                     <Reveal delay={150} className="grid justify-items-start md:justify-items-end">
-                        <a href="https://www.glowy-shop.com" target="_blank" rel="noopener" className="btn-light">{m.clientCta} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                        <a href="https://glowy-shop.com" target="_blank" rel="noopener" className="btn-light">{m.clientCta} <ArrowUpRight size={16} aria-hidden="true" /></a>
                     </Reveal>
                 </div>
             </section>
