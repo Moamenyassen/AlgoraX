@@ -1,5 +1,7 @@
 import { Check } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { whatsappLink } from '../data/contact';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { ReachPanel } from '../components/Visuals';
 import { SectionHead } from '../components/Section';
 import PageHero from '../components/PageHero';
@@ -7,7 +9,7 @@ import Reveal from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
 
 const Reach = () => {
-    const { t, href } = useLanguage();
+    const { t } = useLanguage();
     const r = t.reach;
     return (
         <>
@@ -18,7 +20,7 @@ const Reach = () => {
                 title={r.title}
                 desc={r.desc}
                 actions={<>
-                    <a href={`${href('contact')}#message`} className="btn bg-gradient-to-r from-teal to-cyan text-night shadow-[0_10px_40px_-10px_rgba(47,224,196,.8)] hover:-translate-y-0.5">{r.primary}</a>
+                    <a href={whatsappLink(t.contactChannels.prefill.reach)} target="_blank" rel="noopener" className="btn bg-gradient-to-r from-teal to-cyan text-night shadow-[0_10px_40px_-10px_rgba(47,224,196,.8)] hover:-translate-y-0.5"><WhatsAppIcon size={18} />{r.primary}</a>
                     <a href="#how" className="btn-ghost">{r.secondary}</a>
                 </>}
                 visual={<ReachPanel />}
