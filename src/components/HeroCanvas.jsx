@@ -27,7 +27,11 @@ const HeroCanvas = ({ rtl = false }) => {
         let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
         let mouse = [0, 0], target = [0, 0];
 
-        const count = window.innerWidth < 700 ? 140 : 320;
+        // Phones get fewer particles and 30 frames a second, so the page stays light on battery and scrolling.
+        const small = window.innerWidth < 700;
+        const count = small ? 60 : 320;
+        const frameGap = small ? 1000 / 30 : 0;
+        let last = 0;
         const particles = Array.from({ length: count }, () => ({
             t: Math.random(),
             speed: 0.0012 + Math.random() * 0.0022,
@@ -64,7 +68,9 @@ const HeroCanvas = ({ rtl = false }) => {
             return [x, y + spread + Math.sin(p.wob + p.t * 12) * 3];
         };
 
-        const draw = () => {
+        const draw = (now = 0) => {
+            if (frameGap && now && now - last < frameGap && !reduce && visible) { raf = requestAnimationFrame(draw); return; }
+            last = now;
             ctx.clearRect(0, 0, w, h);
             mouse = [lerp(mouse[0], target[0], 0.05), lerp(mouse[1], target[1], 0.05)];
             const geo = paths();

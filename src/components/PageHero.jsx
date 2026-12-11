@@ -1,6 +1,5 @@
-import Reveal from './Reveal';
-
 // Opening block for inner pages: label, big title, intro, optional buttons and a visual on the side.
+// Everything here shows at once (no fade-in), so the page's main text appears as soon as the HTML arrives.
 // `glow` tints the background light to match the page's product.
 const GLOWS = {
     violet: ['bg-violet/30', 'bg-cyan/15'],
@@ -17,12 +16,12 @@ const PageHero = ({ eyebrow, eyebrowClass = 'text-violet-soft', title, desc, act
             <div aria-hidden="true" className={`orb absolute -end-32 top-1/4 -z-10 h-[26rem] w-[26rem] rounded-full ${b} blur-[140px]`} style={{ animationDelay: '-7s' }} />
             <div className={`container-x grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.1fr_1fr]' : ''}`}>
                 <div className="grid gap-6">
-                    <Reveal className={`eyebrow ${eyebrowClass}`}>{eyebrow}</Reveal>
-                    <Reveal delay={100} as="h1" className="max-w-4xl font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-white">{title}</Reveal>
-                    {desc && <Reveal delay={200} as="p" className="max-w-2xl text-lg leading-relaxed text-fog sm:text-xl">{desc}</Reveal>}
-                    {actions && <Reveal delay={300} className="flex flex-wrap gap-3 pt-1">{actions}</Reveal>}
+                    <div className={`eyebrow ${eyebrowClass}`}>{eyebrow}</div>
+                    <h1 className="max-w-4xl font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-white">{title}</h1>
+                    {desc && <p className="max-w-2xl text-lg leading-relaxed text-fog sm:text-xl">{desc}</p>}
+                    {actions && <div className="flex flex-wrap gap-3 pt-1">{actions}</div>}
                 </div>
-                {visual && <Reveal delay={250}>{visual}</Reveal>}
+                {visual && <div>{visual}</div>}
             </div>
         </section>
     );

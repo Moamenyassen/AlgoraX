@@ -26,22 +26,23 @@ const Home = () => {
 
                 <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
                     <div className="grid gap-7">
-                        <Reveal>
+                        {/* Shown at once, not faded in: this is the first thing visitors read, and Google times it. */}
+                        <div>
                             <span className="eyebrow rounded-full border border-white/15 bg-white/5 px-4 py-2 text-fog backdrop-blur">
                                 <span className="h-2 w-2 rounded-full bg-teal shadow-[0_0_10px_#2fe0c4]" />{h.eyebrow}
                             </span>
-                        </Reveal>
-                        <Reveal delay={100} as="h1" className="font-display text-[clamp(2.75rem,7vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white">
+                        </div>
+                        <h1 className="font-display text-[clamp(2.75rem,7vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white">
                             {h.titleStart} <span className="text-ribbon shimmer">{h.titleAccent}</span>
-                        </Reveal>
-                        <Reveal delay={200} as="p" className="max-w-xl text-lg leading-relaxed text-fog sm:text-xl">{h.desc}</Reveal>
-                        <Reveal delay={300} className="flex flex-wrap gap-3">
+                        </h1>
+                        <p className="max-w-xl text-lg leading-relaxed text-fog sm:text-xl">{h.desc}</p>
+                        <div className="flex flex-wrap gap-3">
                             <a href="#products" className="btn-primary">{h.primary} {arrow}</a>
                             <a href={href('contact')} className="btn-ghost">{h.secondary}</a>
-                        </Reveal>
-                        <Reveal delay={400} className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-sm text-dim">
+                        </div>
+                        <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-sm text-dim">
                             {h.facts.map((f) => <span key={f.label}><b className="font-semibold text-white">{f.value}</b> {f.label}</span>)}
-                        </Reveal>
+                        </div>
                     </div>
 
                     <div className="relative hidden h-[30rem] lg:block" aria-hidden="true">

@@ -77,6 +77,8 @@ h1, h2, h3 { text-wrap: balance; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
   .orb { animation: orb 18s ease-in-out infinite alternate; }
+  /* On phones and tablets the big blurred glows stay still: moving them repaints a large blur every frame. */
+  @media (max-width: 1023px) { .orb { animation: none; } }
   @keyframes orb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.15); } }
 
   .marquee { animation: marquee 32s linear infinite; }
