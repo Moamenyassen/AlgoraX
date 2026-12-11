@@ -13,13 +13,13 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
 const { render } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const { PAGES, LANGS, pathFor } = await import(pathToFileURL(path.join(root, 'src/routes.js')).href);
+const { PAGES, LANGS, SOURCES, pathFor, sourcePath } = await import(pathToFileURL(path.join(root, 'src/routes.js')).href);
 const { content } = await import(pathToFileURL(path.join(root, 'src/data/content.js')).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const head = (lang, page) => {
+const head = (lang, page, tracked = false) => {
     const meta = content[lang].meta[page];
     const tags = [
         `<title>${esc(meta.title)}</title>`,
@@ -28,7 +28,10 @@ const head = (lang, page) => {
         `<meta property="og:description" content="${esc(meta.description)}" />`,
         `<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_US'}" />`,
     ];
-    if (page !== 'notFound') {
+    if (tracked) {
+        // A short link from /go/...: same home page, kept out of Google so only the real home page is listed.
+        tags.push('<meta name="robots" content="noindex" />');
+    } else if (page !== 'notFound') {
         const url = SITE + pathFor(lang, page);
         tags.push(
             `<link rel="canonical" href="${url}" />`,
@@ -42,9 +45,9 @@ const head = (lang, page) => {
     return tags.join('\n  ');
 };
 
-const page = (lang, name) => template
+const page = (lang, name, tracked = false) => template
     .replace('<html lang="en" dir="ltr">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
-    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head(lang, name))
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head(lang, name, tracked))
     .replace('<div id="root"></div>', `<div id="root">${render(lang, name)}</div>`);
 
 const write = (rel, html) => {
@@ -58,6 +61,12 @@ for (const lang of LANGS) {
     for (const name of PAGES) {
         const url = pathFor(lang, name);
         write(path.join(url, 'index.html'), page(lang, name));
+    }
+}
+// Short links for sharing (see SOURCES in src/routes.js): each one is the home page at its own address.
+for (const lang of LANGS) {
+    for (const source of SOURCES) {
+        write(path.join(sourcePath(lang, source), 'index.html'), page(lang, 'home', true));
     }
 }
 write('404.html', page('en', 'notFound'));
