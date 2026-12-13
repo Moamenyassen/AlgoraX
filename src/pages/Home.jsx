@@ -8,6 +8,7 @@ import { SectionHead } from '../components/Section';
 import Reveal from '../components/Reveal';
 import Marquee from '../components/Marquee';
 import MindoMark from '../components/MindoMark';
+import ReachMark from '../components/ReachMark';
 import CtaBand from '../components/CtaBand';
 import { serviceIcons } from '../components/serviceIcons';
 
@@ -47,7 +48,7 @@ const Home = () => {
 
                     <div className="relative hidden h-[30rem] lg:block" aria-hidden="true">
                         <div className="float glass absolute end-0 top-0 w-[19rem] p-4 shadow-[0_30px_80px_-30px_rgba(47,224,196,.5)]">
-                            <div className="mb-3 flex items-center justify-between"><span className="eyebrow text-reach">{p.reach.name}</span><span className="h-2 w-2 animate-pulse rounded-full bg-reach" /></div>
+                            <div className="mb-3 flex items-center justify-between"><span className="flex items-center gap-2"><ReachMark size={20} /><span className="eyebrow text-reach">{p.reach.name}</span></span><span className="h-2 w-2 animate-pulse rounded-full bg-reach" /></div>
                             <RouteMini />
                             <p className="mt-3 text-sm text-fog">{p.reach.tagline}</p>
                         </div>

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { RouteMini, ShelfMini } from './Visuals';
 import MindoMark from './MindoMark';
+import ReachMark from './ReachMark';
 import Reveal from './Reveal';
 
 // The two product cards, shown on Home and About.
@@ -14,7 +15,7 @@ const ProductCards = () => {
         <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
                 <a href={href('reach')} className={`${card} bg-[radial-gradient(120%_80%_at_0%_0%,rgba(47,224,196,.18),transparent_60%),linear-gradient(160deg,#08303a,#0a0f24)]`}>
-                    <span className="eyebrow text-reach">{p.reach.name} · {p.reach.kind}</span>
+                    <span className="flex items-center gap-2.5"><ReachMark size={24} /><span className="eyebrow text-reach">{p.reach.name} · {p.reach.kind}</span></span>
                     <h3 className="font-display text-3xl font-bold leading-tight text-white sm:text-[2.1rem]">{p.reach.tagline}</h3>
                     <RouteMini />
                     <p className="text-fog">{p.reach.desc}</p>

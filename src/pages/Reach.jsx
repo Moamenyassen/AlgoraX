@@ -7,6 +7,7 @@ import { SectionHead } from '../components/Section';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
+import ReachMark from '../components/ReachMark';
 
 const Reach = () => {
     const { t } = useLanguage();
@@ -15,7 +16,7 @@ const Reach = () => {
         <>
             <PageHero
                 glow="reach"
-                eyebrow={r.eyebrow}
+                eyebrow={<><ReachMark size={26} /><span>{r.eyebrow}</span></>}
                 eyebrowClass="text-reach"
                 title={r.title}
                 desc={r.desc}
